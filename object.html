@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+// 1.  Student Report
+//  A school keeps student records in an object.Create an object called student with properties  for name, age, grade, and subjects(an array of subject names).Then, print the student’s name and subjects.
+
+let student = {
+    name: "Isaac",
+    age: 20,
+    grade: "A",
+    subject: ["English", "Maths", "Science", "Social", "Business Management"],
+}
+console.log(student.name, student.subject);
+
+// 2. Online Store Product
+//  An online store wants to store product details. Create an object called product with properties: name, price, stock, and category. Write a function that reduces the stock when a product is purchased.
+
+// online store
+let product = {
+    name: "Fanta",
+    price: 80,
+    stock: 30,
+    category: "soft drink",
+};
+// function
+function reduces(stock){
+    console.log(`Total Stock: ${product.stock}`)
+      if(stock <= product.stock){
+        product.stock -= stock
+        console.log(`A person bought ${stock} ${product.name} at ${product.price}`) 
+        console.log(`remainig Stock: ${product.stock}`)   
+      }else{ 
+        console.log("Not enough stock at the moment")
+      }
+}
+reduces(3)
+reduces(4)
+reduces(7)
+reduces(7)
+reduces(9)
+reduces(2)
+
+
+
+// 3. Car Rental System
+//  A car rental company stores details of available cars in an array of objects. Each car object has properties: brand, model, year, and available (true or false). Write a function that marks a car as rented (sets available to false) when it is booked.
+
+// Array of car objects
+let cars = [
+  { brand: "Toyota", model: "Corolla", year: 2022, available: true },
+  { brand: "ford", model: "benz", year: 2012, available: true },
+  { brand: "kia", model: "jeep", year: 2023, available: true }
+];
+
+// Function to rent a car
+function rentCar(brand, model) {
+  for (let i = 0; i < cars.length; i++) {
+    if (cars[i].brand === brand && cars[i].model === model) {
+      if (cars[i].available) {
+        cars[i].available = false; 
+        return `${brand} ${model} has been rented successfully!`;
+      } else {
+        return `${brand} ${model} is already rented.`;
+      }
+    }
+  }
+  return "Car not found.";
+}
+
+// Test the function
+console.log(rentCar("toyota", "corolla")); 
+console.log(rentCar("ford", "benz"));
+console.log(rentCar("ford", "benz"));
+
+
+
+
+    </script>
+</body>
+</html>
